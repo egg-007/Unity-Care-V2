@@ -1,0 +1,160 @@
+# 🏥 Unity Care Clinic – Backoffice V2
+
+## 📌 Description
+
+Suite au succès des versions précédentes, **Unity Care Clinic – V2** étend le backoffice afin de couvrir **l’ensemble du parcours patient** :
+- prise de rendez-vous  
+- consultations médicales  
+- prescriptions et médicaments  
+
+Cette version introduit un **système d’authentification sécurisé**, un **contrôle d’accès basé sur les rôles (RBAC)** et renforce la **sécurité web** contre les attaques courantes (XSS, CSRF, SQL Injection).
+
+---
+
+## 🎯 Objectifs principaux
+
+- Implémenter un système d’authentification web avec `$_SESSION`
+- Mettre en place un contrôle d’accès par rôle (RBAC)
+- Ajouter la gestion des rendez-vous médicaux
+- Ajouter la gestion des prescriptions et des médicaments
+- Sécuriser l’application (XSS, CSRF, SQL Injection)
+- Enrichir les statistiques du dashboard
+- Consolider l’architecture orientée objet (OOP)
+
+---
+
+## 👥 Types d’utilisateurs
+
+```text
+User (abstraite)
+├── Admin
+├── Doctor
+└── Patient
+```
+
+Chaque utilisateur possède :
+- email
+- username
+- password (hashé)
+
+Connexion via **email + mot de passe**.
+
+---
+
+## 🔐 Authentification & Sessions
+
+- Gestion de session avec `$_SESSION`
+- Vérification automatique de l’authentification
+- Protection des pages selon le rôle
+- Redirection en cas d’accès non autorisé
+
+---
+
+## 🛂 Contrôle d’accès par rôle (RBAC)
+
+| Fonctionnalité | Admin | Doctor | Patient |
+|---------------|-------|--------|---------|
+| Gérer les départements | ✅ | ❌ | ❌ |
+| Gérer les médecins | ✅ | ❌ | ❌ |
+| Gérer les patients | ✅ | 👀 Lecture seule | ❌ |
+| Gérer les médicaments | ✅ | ❌ | ❌ |
+| Voir tous les rendez-vous | ✅ | ❌ | ❌ |
+| Voir ses rendez-vous | ✅ | ✅ | ✅ |
+| Créer un rendez-vous | ✅ | ✅ | ✅ |
+| Annuler un rendez-vous | ✅ | ✅ (les siens) | ✅ (les siens) |
+| Créer une prescription | ❌ | ✅ | ❌ |
+| Voir les prescriptions | ❌ | ✅ (créées) | ✅ (reçues) |
+| Voir les statistiques | ✅ | ✅ (limitées) | ❌ |
+
+---
+
+## 📅 Gestion des rendez-vous
+
+Classe **Appointment** avec opérations CRUD.
+
+Un rendez-vous contient :
+- Date
+- Heure
+- Médecin
+- Patient
+- Motif
+- Statut : scheduled, done, cancelled
+
+---
+
+## 💊 Gestion des prescriptions
+
+Classes :
+- Medication
+- Prescription
+
+Une prescription lie un médecin, un patient, un médicament et des instructions de dosage.
+
+---
+
+## 🛡️ Sécurité Web
+
+- Protection XSS (htmlspecialchars)
+- Protection SQL Injection (PDO préparé)
+- Protection CSRF (token)
+- Hashage des mots de passe :
+  - password_hash()
+  - password_verify()
+
+---
+
+## 📊 Statistiques
+
+- Rendez-vous par statut
+- Rendez-vous par médecin
+- Évolution mensuelle
+- Médicaments les plus prescrits
+
+---
+
+## 🚀 Bonus
+
+### Système de réservation intelligent
+- Créneaux disponibles uniquement
+- 09:00 – 17:00
+- Durée : 30 minutes
+- Mise à jour via AJAX
+
+### Routing & Controllers
+- Router simple
+- Controllers pour la logique métier
+
+---
+
+## 🧪 User Stories
+
+US01 à US13 implémentées (authentification, rendez-vous, prescriptions, sécurité, bonus).
+
+---
+
+## 🛠️ Technologies
+
+- PHP (OOP)
+- MySQL
+- PDO
+- HTML / CSS
+- JavaScript (AJAX)
+
+---
+
+## 📂 Architecture
+
+```text
+/Controllers
+/Models
+/Views
+/Core
+/Config
+/public
+```
+
+---
+
+## 📜 Licence
+
+Projet académique – Unity Care Clinic
