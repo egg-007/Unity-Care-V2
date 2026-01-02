@@ -4,7 +4,7 @@ class Config{
     private $host = "localhost";
     private $user = "root";
     private $password = "";
-    private $dbname = "hospitaldata";
+    private $dbname = "unity_care";
 
     private $pdo;
 
