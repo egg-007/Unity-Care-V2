@@ -34,11 +34,11 @@ abstract class BaseModel{
 
     public function getAllByRole($table, $role)
     {
-        $sql = "SELECT u.*, d.*
+        $query = "SELECT u.*, d.*
         FROM users u
         JOIN $table d ON d.id = u.id
         WHERE u.role = '$role' ;";
-        $stm = $this->db->query($sql);
+        $stm = $this->db->query($query);
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -49,6 +49,20 @@ abstract class BaseModel{
         $qry = "SELECT * FROM $this->table WHERE id=$id";
 
         $stmt = $this->db->prepare($qry);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll();
+        print_r($result);
+    }
+    public function getByIdFromTable($id,$table)
+    {
+
+        $query = "SELECT u.*, d.*
+        FROM users u
+        JOIN $table d ON d.id = u.id
+        WHERE u.id = '$id' ;";
+
+        $stmt = $this->db->prepare($query);
         $stmt->execute();
 
         $result = $stmt->fetchAll();
@@ -80,6 +94,19 @@ abstract class BaseModel{
         $stmt->execute(array_values($data));
     }
 
+    public function deleteById($id,$table){
+        if($table === "doctors" || $table === "patients"){
+            $query = "
+            DELETE u, d
+            FROM users u
+            INNER JOIN {$table} d ON d.id = u.id
+            WHERE u.id = :id";
+        }
+        else
+            $query = "DELETE FROM {$table} WHERE id = :id";
 
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute(['id' => $id]);
+    }
 
 }
