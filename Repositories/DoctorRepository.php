@@ -1,9 +1,9 @@
 <?php
 
-require_once "../BaseModel.php";
-require_once "../Models/Doctor.php";
+include_once "../BaseModel.php";
+include_once "../Models/Doctor.php";
 
-class DoctorRepository extends User{
+class DoctorRepository extends BaseModel{
 
 
     public function getTableName(): string{
@@ -11,26 +11,52 @@ class DoctorRepository extends User{
     }
     public function fromArray($arr): object{
 
-        $config = new config();
-
         $doctor = new Doctor(
-            $config->getPdo(),
-            (int)$arr["id"],
-            $arr["username"],
-            $arr["role"],
-            $arr["first_name"],
-            $arr["last_name"],
-            $arr["email"],
-            $arr["phone_number"],
-            $arr["password_hash"],
-            $arr["created_at"],
-            $arr["address"],
             $arr["specialization"],
-            (int)$arr["dept_id"]
+            (int)$arr["department_id"]
         );
         return $doctor;
     }
     public function toArray(): array{
-
+        return [];
     }
+
+    public function deleteDoctor(int $id): bool
+    {
+        return $this->deleteById($id);
+    }
+
+    public function addDoctor(array $data): int
+    {
+        $qry = "INSERT INTO {$this->table} (specialization, department_id)
+                VALUES (:specialization, :department_id)";
+
+        $stmt = $this->db->prepare($qry);
+        $stmt->execute($data);
+        return (int)$this->db->lastInsertId();
+    }
+
+    public function updateDoctor(int $id, array $data): bool
+    {
+        $data['id'] = $id;
+        $qry = "UPDATE {$this->table} SET
+                    specialization = :specialization,
+                    department_id = :department_id
+                WHERE id = :id";
+
+        $stmt = $this->db->prepare($qry);
+        return $stmt->execute($data);
+    }
+
+    public function totalDoctors(): int
+    {
+        $qry = "SELECT COUNT(*) as total FROM {$this->table}";
+        $stmt = $this->db->prepare($qry);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return (int)$result['total'];
+    }
+
+    
+
 }
